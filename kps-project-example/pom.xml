@@ -14,7 +14,7 @@
             <plugin>
     			<groupId>com.axway.maven.plugins</groupId>
     			<artifactId>kps-maven-plugin</artifactId>
-                <version>1.0.0</version>
+                <version>1.1.2</version>
             </plugin>
         </plugins>
     </build>

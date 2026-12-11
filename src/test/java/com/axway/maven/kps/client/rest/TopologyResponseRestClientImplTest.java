@@ -2,7 +2,6 @@ package com.axway.maven.kps.client.rest;
 
 import com.axway.maven.kps.client.TopologyClient;
 import com.axway.maven.kps.client.object.response.TopologyResponse;
-import com.axway.maven.kps.common.Constant;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
@@ -25,7 +24,7 @@ class TopologyResponseRestClientImplTest {
 
     @RegisterExtension
     static WireMockExtension wireMockExtension = WireMockExtension.newInstance()
-            .options(WireMockConfiguration.wireMockConfig().httpsPort(8090))
+            .options(WireMockConfiguration.wireMockConfig().dynamicPort().dynamicHttpsPort())
             .build();
 
     @SneakyThrows
@@ -36,7 +35,7 @@ class TopologyResponseRestClientImplTest {
                         .withStatus(200)
                         .withBodyFile("json/topology.json")));
 
-        TopologyResponse topologyResponse = this.topologyClient.getTopologies("admin", "admin", Constant.PROTOCOL + "localhost:8090" + Constant.URL_TOPOLOGY);
+        TopologyResponse topologyResponse = this.topologyClient.getTopologies("admin", "admin", wireMockExtension.getRuntimeInfo().getHttpsBaseUrl() + Constant.URL_TOPOLOGY);
         log.info("Result topology {}", topologyResponse);
         assertNotNull(topologyResponse);
         assertFalse(topologyResponse.getResultResponse().getServiceResponses().isEmpty());

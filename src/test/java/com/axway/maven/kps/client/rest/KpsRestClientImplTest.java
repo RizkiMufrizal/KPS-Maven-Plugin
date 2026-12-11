@@ -24,14 +24,14 @@ class KpsRestClientImplTest {
 
     @RegisterExtension
     static WireMockExtension wireMockExtension = WireMockExtension.newInstance()
-            .options(WireMockConfiguration.wireMockConfig().httpsPort(8090))
+            .options(WireMockConfiguration.wireMockConfig().dynamicPort().dynamicHttpsPort())
             .build();
 
     @Test
     void isExistingKps() {
         wireMockExtension.stubFor(WireMock.get("/api/router/service/instance_01/api/kps/sample/12345").willReturn(ResponseDefinitionBuilder.okForEmptyJson()));
 
-        Boolean existingKps = this.kpsClient.isExistingKps("admin", "admin", Constant.PROTOCOL + "localhost:8090" + Constant.URL_KPS("instance_01", "sample") + "/" + "12345");
+        Boolean existingKps = this.kpsClient.isExistingKps("admin", "admin", wireMockExtension.getRuntimeInfo().getHttpsBaseUrl() + Constant.URL_KPS("instance_01", "sample") + "/" + "12345");
         log.info("Result Is Existing Kps {}", existingKps);
         assertTrue(existingKps);
     }
@@ -40,7 +40,7 @@ class KpsRestClientImplTest {
     void createKps() {
         wireMockExtension.stubFor(WireMock.put("/api/router/service/instance_01/api/kps/sample/12345").willReturn(WireMock.aResponse().withStatus(201).withResponseBody(new Body("{}"))));
 
-        KPSResult kpsResult = this.kpsClient.createKps("admin", "admin", Constant.PROTOCOL + "localhost:8090" + Constant.URL_KPS("instance_01", "sample") + "/" + "12345", "{}");
+        KPSResult kpsResult = this.kpsClient.createKps("admin", "admin", wireMockExtension.getRuntimeInfo().getHttpsBaseUrl() + Constant.URL_KPS("instance_01", "sample") + "/" + "12345", "{}");
         log.info("Result Create Kps {}", kpsResult);
         assertTrue(kpsResult.getSuccess());
     }
@@ -49,7 +49,7 @@ class KpsRestClientImplTest {
     void deleteKps() {
         wireMockExtension.stubFor(WireMock.delete("/api/router/service/instance_01/api/kps/sample/12345").willReturn(WireMock.aResponse().withStatus(204).withResponseBody(new Body("{}"))));
 
-        KPSResult kpsResult = this.kpsClient.deleteKps("admin", "admin", Constant.PROTOCOL + "localhost:8090" + Constant.URL_KPS("instance_01", "sample") + "/" + "12345");
+        KPSResult kpsResult = this.kpsClient.deleteKps("admin", "admin", wireMockExtension.getRuntimeInfo().getHttpsBaseUrl() + Constant.URL_KPS("instance_01", "sample") + "/" + "12345");
         log.info("Result Delete Kps {}", kpsResult);
         assertTrue(kpsResult.getSuccess());
     }

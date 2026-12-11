@@ -2,6 +2,10 @@
 
 Currently, the KPS deployment process is manually by inputting it through the api gateway manager dashboard. With this plugin, the KPS data will be stored to csv format and automatic deployment to spesific api gateway instance.
 
+## Requirements
+
+Use Java 17 or later and Apache Maven 3.9.16 or later to build and run the plugin.
+
 ## Deployment
 
 The project can be deployed to a api gateway manager via the plugin.

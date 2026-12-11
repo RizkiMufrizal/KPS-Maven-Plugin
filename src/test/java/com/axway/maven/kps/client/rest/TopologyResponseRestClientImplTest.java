@@ -2,6 +2,7 @@ package com.axway.maven.kps.client.rest;
 
 import com.axway.maven.kps.client.TopologyClient;
 import com.axway.maven.kps.client.object.response.TopologyResponse;
+import com.axway.maven.kps.common.Constant;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
